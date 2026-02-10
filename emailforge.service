@@ -1,0 +1,23 @@
+[Unit]
+Description=EmailForge SMTP Server
+After=network.target
+
+[Service]
+User=www-data
+Group=www-data
+WorkingDirectory=/opt/emailforge
+Environment="EMAILFORGE_API_KEY=your-secret-api-key-here"
+ExecStart=/usr/bin/gunicorn -b 127.0.0.1:5555 -w 2 emailforge-server:app
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
+
+# Installation:
+# 1. sudo cp emailforge.service /etc/systemd/system/
+# 2. sudo mkdir -p /opt/emailforge
+# 3. sudo cp emailforge-server.py /opt/emailforge/
+# 4. sudo systemctl daemon-reload
+# 5. sudo systemctl enable emailforge
+# 6. sudo systemctl start emailforge
